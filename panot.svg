@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 300">
+<defs>
+<g id="petals"><circle cx="83" cy="82" r="44"/><circle cx="223" cy="82" r="44"/><circle cx="83" cy="218" r="44"/><circle cx="223" cy="218" r="44"/></g>
+<mask id="flower" maskUnits="userSpaceOnUse" x="0" y="0" width="306" height="300">
+<use href="#petals" fill="white" stroke="white" stroke-width="72"/>
+<use href="#petals" fill="black"/>
+<circle cx="153" cy="150" r="84" fill="white"/>
+<circle cx="153" cy="150" r="49" fill="black"/>
+</mask></defs>
+<rect width="306" height="300" fill="#af3721" mask="url(#flower)"/>
+</svg>
