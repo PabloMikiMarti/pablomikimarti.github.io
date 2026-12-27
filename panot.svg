@@ -7,5 +7,5 @@
 <circle cx="153" cy="150" r="84" fill="white"/>
 <circle cx="153" cy="150" r="49" fill="black"/>
 </mask></defs>
-<rect width="306" height="300" fill="#af3721" mask="url(#flower)"/>
+<rect width="306" height="300" fill="#10100f" mask="url(#flower)"/>
 </svg>
