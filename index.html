@@ -6,6 +6,7 @@
 <title>Pablo-Miki Martí Castellote</title>
 <meta name="description" content="Biomedical engineer from Barcelona and postdoctoral researcher in Boston. I study how physicians and language models use evidence in cardiovascular trials.">
 <link rel="icon" type="image/svg+xml" href="panot.svg">
+<script>if(!location.hash||location.hash==='#panot')document.documentElement.classList.add('landing');</script>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#10100f;--paper:#fcfcf8;color:var(--ink);background:var(--paper);font:100% Arial,Helvetica,sans-serif}
@@ -38,29 +39,49 @@ footer a:hover{text-decoration:underline}
 .branches{width:100%;height:100%;position:absolute;pointer-events:none}
 .sprig{fill:none;stroke:currentColor;stroke-width:5.5;stroke-linejoin:round;stroke-linecap:square}
 .twig{stroke-width:4.7}
-.bloom{left:39%;top:27.08%;width:22%;aspect-ratio:1}
-.bloom svg{width:100%;transition:transform .65s cubic-bezier(.27,.79,.27,1)}
-.bloom:hover svg{transform:rotate(8deg) scale(1.04)}
+/* Each ring is both a lobe of the closed panot and a section link. */
+.bloom{z-index:1;left:45%;top:39.5833%;width:10%;aspect-ratio:1;border-radius:50%}
+.bloom svg,.ring{display:block;width:100%;aspect-ratio:1}
 .core{fill:var(--paper)}
-.flower{transform-origin:50% 50%}
-
-.node{width:26%;height:33.33%;flex-direction:column;justify-content:flex-start!important;gap:2.15cqw;line-height:1.05;font-size:max(1.1rem,3.55cqw)}
-.node svg{width:8.6cqw;height:8.6cqw;transition:transform .32s ease;transform-origin:50% 100%}
+.ring{width:11.4cqw;flex:none}
+.node{width:26%;flex-direction:column;justify-content:flex-start!important;gap:1.55cqw;line-height:1.05;font-size:max(1.1rem,3.55cqw)}
 .node span{transition:background .16s,color .16s;padding:.035em .2em .085em}
-.node:is(:hover,:focus-visible) span{color:var(--paper);background:var(--ink)}
-.node:is(:hover,:focus-visible) svg{transform:scale(1.1) rotate(-5deg)}
 .about,.publications{left:1%}
 .research,.contact{right:1%}
 .about,.research{top:0}
-.publications,.contact{top:66.25%}
-.map.opening .stem,.map.opening .twig{animation:draw .58s cubic-bezier(.3,0,.2,1) backwards}
-.map.opening .twig{animation-delay:.15s}
-.map.opening .ornament,.map.opening .node{animation:appear .43s .36s backwards}
-.map.opening .flower{animation:bloom .8s cubic-bezier(.22,.74,.19,1) backwards}
-.map.folded .branches,.map.folded .node{display:none}
-.map.folded .bloom svg{transform:rotate(-45deg) scale(.8)}
-.open-label{position:absolute;font-size:clamp(1rem,2cqw,1.4rem);top:108%;white-space:nowrap;display:none}
-.folded .open-label{display:block}
+.publications,.contact{top:64.58%}
+.glyph{transform-origin:50% 50%;transition:transform .28s ease}
+@media (hover:hover){
+ html:not(.landing) .node:hover span{color:var(--paper);background:var(--ink)}
+ html:not(.landing) .node:hover .glyph{transform:rotate(-6deg) scale(1.08)}
+ .landing .map:has(.bloom:hover){transform:scale(1.045) rotate(-4deg)}
+ .bloom:hover .dash{transform:scaleX(1.18)}
+}
+.node:focus-visible span{color:var(--paper);background:var(--ink)}
+.dash{transform-origin:center;transition:transform .2s}
+.landing header,.landing footer,.landing .branches,.landing .node span,.landing .glyph,.landing .dash{display:none!important}
+.landing .page{display:grid;place-items:center;min-height:100vh;min-height:100dvh;width:100%;padding:0}
+.landing .map{width:clamp(9rem, min(43vw,29vh),17rem);aspect-ratio:1;transition:transform .35s ease}
+.landing .node{width:51.81818%;pointer-events:none}
+.landing .ring{width:100%}
+.landing .about,.landing .publications{left:1.36364%}
+.landing .research,.landing .contact{right:1.36364%}
+.landing .about,.landing .research{top:1.36364%}
+.landing .publications,.landing .contact{top:46.81818%}
+.landing .bloom{left:0;top:0;width:100%;border-radius:0}
+.landing .bloom svg{width:54.54545%}
+.landing .hole{transform:scale(.59615)}
+.hole{transform-origin:center}
+.landing .seed-hole{transform:scale(.64815)}
+.seed-hole{transform-origin:center}
+.map.opening .stem,.map.opening .twig{animation:draw .66s cubic-bezier(.44,0,.2,1) backwards}
+.map.opening .twig{animation-delay:.1s}
+.map.opening .ornament,.map.opening .node span,.revealing header,.revealing footer{animation:appear .38s .44s backwards}
+.map.opening .glyph,.map.opening .dash{animation:appear .3s .42s backwards}
+.map.opening .hole{animation:thin .6s ease both}
+.map.opening .seed-hole{animation:thin-center .6s ease both}
+@keyframes thin{from{transform:scale(.59615)}}
+@keyframes thin-center{from{transform:scale(.64815)}}
 @keyframes draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 1}}
 @keyframes appear{from{opacity:0;translate:0 .45rem}}
 @keyframes bloom{from{transform:rotate(-45deg) scale(.68)}}
@@ -91,12 +112,12 @@ details[open] summary::after{content:'−'}
  .first{width:62%;margin:0 auto .05rem}
  .subtitle{font-size:1.06rem}
  .map{width:min(100%,27rem);aspect-ratio:360/454}
- .bloom{left:33.33%;top:36.79%;width:33.34%}
- .node{width:46%;height:25%;font-size:max(1.14rem,6.1cqw);gap:4.5cqw}
- .node svg{width:16cqw;height:16cqw}
+ .bloom{left:41.67%;top:43.392%;width:16.66%}
+ .node{width:46%;font-size:max(1.14rem,6.1cqw);gap:3.4cqw}
+ .ring{width:22cqw}
  .about,.publications{left:-1%}
  .research,.contact{right:-1%}
- .publications,.contact{top:77.09%}
+ .publications,.contact{top:74.89%}
  footer{flex-direction:column;gap:.7em;font-size:1.06rem}
 
  .panel{width:94%}
@@ -161,17 +182,17 @@ details[open] summary::after{content:'−'}
 <p class="subtitle type">Biomedical engineer &amp; researcher</p>
 </header>
 <main>
-<nav class="map opening" aria-label="Index">
+<nav class="map" aria-label="Index">
 <svg class="branches print desktop" viewBox="0 0 1000 480" aria-hidden="true">
  <g class="sprig">
-  <path class="stem" pathLength="1" d="M450 190L340 86H40"/>
-  <path class="stem" pathLength="1" d="M550 190L660 86H960"/>
-  <path class="stem" pathLength="1" d="M450 290L340 404H40"/>
-  <path class="stem" pathLength="1" d="M550 290L660 404H960"/>
-  <path class="twig" pathLength="1" d="M418 160L357 160L309 208H274V225"/>
-  <path class="twig" pathLength="1" d="M582 160H643L691 208H726V220"/>
-  <path class="twig" pathLength="1" d="M418 323H356L309 276H274V258"/>
-  <path class="twig" pathLength="1" d="M582 323H644L691 276H726V258"/>
+  <path class="stem" pathLength="1" d="M500 240L340 57H40"/>
+  <path class="stem" pathLength="1" d="M500 240L660 57H960"/>
+  <path class="stem" pathLength="1" d="M500 240L340 367H40"/>
+  <path class="stem" pathLength="1" d="M500 240L660 367H960"/>
+  <path class="twig" pathLength="1" d="M430 160L357 160L309 208H274V225"/>
+  <path class="twig" pathLength="1" d="M570 160H643L691 208H726V220"/>
+  <path class="twig" pathLength="1" d="M395 323H356L309 276H274V258"/>
+  <path class="twig" pathLength="1" d="M605 323H644L691 276H726V258"/>
   <g class="ornament">
     <path d="M274 220L260 241L274 261L288 241Z" fill="var(--paper)"/>
     <circle cx="726" cy="231" r="10"/><circle cx="726" cy="252" r="10"/>
@@ -180,15 +201,15 @@ details[open] summary::after{content:'−'}
 </svg>
 <svg class="branches print mobile" viewBox="0 0 360 454" aria-hidden="true">
  <g class="sprig" style="stroke-width:3.6">
-  <path class="stem" pathLength="1" d="M175 200L138 57.6H12"/>
-  <path class="stem" pathLength="1" d="M185 200L222 57.6H348"/>
-  <path class="stem" pathLength="1" d="M175 254L132 407.6H12"/>
-  <path class="stem" pathLength="1" d="M185 254L228 407.6H348"/>
+  <path class="stem" pathLength="1" d="M180 227L144 39.6H12"/>
+  <path class="stem" pathLength="1" d="M180 227L216 39.6H348"/>
+  <path class="stem" pathLength="1" d="M180 227L135 379.6H12"/>
+  <path class="stem" pathLength="1" d="M180 227L225 379.6H348"/>
 
-  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M132 202H108L73 167H43V185"/>
-  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M228 202H252L287 167H317V181"/>
-  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M132 253H108L73 288H43V271"/>
-  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M228 253H252L287 288H317V271"/>
+  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M175 202H108L73 167H43V185"/>
+  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M185 202H252L287 167H317V181"/>
+  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M172 253H108L73 288H43V271"/>
+  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M188 253H252L287 288H317V271"/>
   <g class="ornament">
     <path d="M43 185L32 201L43 217L54 201Z"/>
     <circle cx="317" cy="189" r="8"/><circle cx="317" cy="205" r="8"/>
@@ -197,14 +218,20 @@ details[open] summary::after{content:'−'}
   </g>
  </g>
 </svg>
-<button type="button" class="bloom print" disabled aria-expanded="true" aria-label="Fold index">
- <svg viewBox="0 0 220 220" aria-hidden="true"><use class="flower" href="#panot"/></svg>
- <span class="open-label type">Open index</span>
+<button type="button" class="bloom" disabled aria-expanded="false" aria-label="Open index">
+ <svg class="print" viewBox="0 0 120 120" aria-hidden="true">
+  <circle cx="60" cy="60" r="60" fill="currentColor"/>
+  <g class="seed-hole">
+   <circle class="core" cx="60" cy="60" r="54"/>
+   <circle cx="60" cy="60" r="53" fill="url(#dots)"/>
+  </g>
+  <path class="dash" fill="currentColor" d="M27 52H93V68H27Z"/>
+ </svg>
 </button>
-<a class="node about" href="#about"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#star"/></svg><span class="type">About</span></a>
-<a class="node research" href="#research"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#plant"/></svg><span class="type">Research</span></a>
-<a class="node publications" href="#publications"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#book"/></svg><span class="type">Publications</span></a>
-<a class="node contact" href="#contact"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#letter"/></svg><span class="type">Contact</span></a>
+<a class="node about" href="#about"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><g class="glyph"><use href="#star" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">About</span></a>
+<a class="node research" href="#research"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><g class="glyph"><use href="#plant" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">Research</span></a>
+<a class="node publications" href="#publications"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><g class="glyph"><use href="#book" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">Publications</span></a>
+<a class="node contact" href="#contact"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><g class="glyph"><use href="#letter" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">Contact</span></a>
 </nav>
 <section hidden class="panel" id="about"><h2 tabindex="-1" class="type"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#star"/></svg>About</h2>
 <p>I build and evaluate language models that read medical records for cardiovascular trials. I’m particularly interested in cases where two physicians read the same evidence and disagree.</p>
@@ -246,39 +273,69 @@ function paper(){
  document.body.style.setProperty('--grain','url('+sheet.toDataURL()+')');
 }
 if(document.createElement('canvas').getContext)paper();
+const root=document.documentElement;
 const map=document.querySelector('.map'), bloom=map.querySelector('.bloom');
+const links=[...map.querySelectorAll('.node')];
+const pieces=[...map.querySelectorAll('.ring, .bloom svg')];
 const panels=[...document.querySelectorAll('.panel')], back=document.querySelector('.back');
 const title=document.title;
-function fold(closed){
- map.classList.toggle('folded',closed);
- map.classList.toggle('opening',!closed);
- bloom.setAttribute('aria-expanded',String(!closed));
- bloom.setAttribute('aria-label',closed?'Open index':'Fold index');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let flights=[];
+
+function movePetals(before,closed){
+ const after=pieces.map(piece=>piece.getBoundingClientRect());
+ const timing={duration:closed?580:760,easing:'cubic-bezier(.36,.03,.13,1)'};
+ flights=pieces.map((piece,i)=>{
+   const a=before[i], b=after[i];
+   const dx=a.left+a.width/2-b.left-b.width/2;
+   const dy=a.top+a.height/2-b.top-b.height/2;
+   return piece.animate([
+    {transform:'translate('+dx+'px,'+dy+'px) scale('+a.width/b.width+')'},
+    {transform:'none'}
+   ],timing);
+ });
+ if(closed){
+   for(const hole of map.querySelectorAll('.hole,.seed-hole')){
+     flights.push(hole.animate([{transform:'scale(1)'},{transform:getComputedStyle(hole).transform}],timing));
+   }
+ }
 }
-bloom.disabled=false;
-bloom.addEventListener('click',()=>fold(!map.classList.contains('folded')));
 function route(initial=false){
  const active=panels.find(p=>'#'+p.id===location.hash);
  const previous=panels.find(p=>!p.hidden);
+ const closed=!location.hash||location.hash==='#panot';
+ const moving=!initial&&!previous&&!active&&closed!==root.classList.contains('landing')
+   &&!reduced.matches&&typeof bloom.animate==='function';
+ const before=moving?pieces.map(piece=>piece.getBoundingClientRect()):null;
+ flights.forEach(anim=>anim.cancel());
+ flights=[];
+ root.classList.toggle('landing',closed);
+ root.classList.toggle('revealing',moving&&!closed);
+ map.classList.toggle('opening',moving&&!closed);
  map.hidden=!!active;
  back.hidden=!active;
  for(const p of panels)p.hidden=p!==active;
+ for(const link of links){
+   link.inert=closed;
+   link.tabIndex=closed?-1:0;
+   link.setAttribute('aria-hidden',String(closed));
+ }
+ bloom.setAttribute('aria-expanded',String(!closed));
+ bloom.setAttribute('aria-label',closed?'Open index':'Reassemble panot');
  document.title=active?active.querySelector('h2').textContent+' · '+title:title;
- if(!active)fold(false);
  if(!initial){
-   const focus=active?.querySelector('h2')||map.querySelector('[href="#'+previous?.id+'"]')||bloom;
+   const focus=active?.querySelector('h2')||(!closed&&previous&&map.querySelector('[href="#'+previous.id+'"]'))||bloom;
    focus.focus({preventScroll:true});
  }
  window.scrollTo(0,0);
+ if(moving)movePetals(before,closed);
 }
+bloom.disabled=false;
+bloom.addEventListener('click',()=>{location.hash=root.classList.contains('landing')?'index':'panot'});
 window.addEventListener('hashchange',()=>route());
 window.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-   if(map.hidden)location.hash='index';
-   else fold(false);
- }
+ if(e.key==='Escape'&&!root.classList.contains('landing'))location.hash=map.hidden?'index':'panot';
 });
-document.querySelector('h1 a').addEventListener('click',()=>fold(false));
 route(true);
 window.addEventListener('load',()=>{if(location.hash)window.scrollTo(0,0)});
 </script>
