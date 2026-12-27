@@ -1,42 +1,286 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pablo-Miki Martí Castellote</title>
-<link rel="icon" href="panot.svg" type="image/svg+xml">
+<meta name="description" content="Biomedical engineer from Barcelona and postdoctoral researcher in Boston. I study how physicians and language models use evidence in cardiovascular trials.">
+<link rel="icon" type="image/svg+xml" href="panot.svg">
 <style>
-*{box-sizing:border-box}html{background:#f8f7f2;color:#23231f;--red:#af3721}body{margin:0 auto;width:min(84%,610px);font:1.2rem/1.49 Georgia,'Times New Roman',serif;padding:clamp(50px,10vh,120px) 0 42px}
-header,footer{display:flex;align-items:center}header{gap:16px}h1{font-size:clamp(1.7rem,3.3vw,2.85rem);letter-spacing:-.043em;font-weight:400;margin:0;line-height:1.1}img{width:37px;flex:none;height:auto}
-main{margin:34px 0 46px}p{margin:0 0 16px}section{margin-top:37px}
-h2,footer,.links{font:normal .91rem/1.5 Arial,sans-serif}
-h2{color:var(--red);margin:0 0 9px;letter-spacing:.015em}
-summary{cursor:pointer;list-style:none;padding:5px 0;display:flex;align-items:baseline;line-height:1.32}
+*{box-sizing:border-box}
+:root{--ink:#10100f;--paper:#fcfcf8;color:var(--ink);background:var(--paper);font:100% Arial,Helvetica,sans-serif}
+body,h1,h2,p{margin:0}
+body{min-width:280px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:var(--grain);z-index:5;mix-blend-mode:multiply}
+a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{text-underline-offset:.2em;text-decoration-thickness:.075em}
+button{border:0;background:none;padding:0;font:inherit}
+:focus-visible{outline:2px dashed;outline-offset:6px}
+[hidden],.narrow,.mobile{display:none!important}
+.visually-hidden,.defs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg{display:block;overflow:visible}
+.print{filter:url(#ink)}
+.type{font-weight:700;letter-spacing:-.038em;-webkit-text-stroke:.025em;filter:url(#press)}
+.page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;width:min(88%,85rem);margin:auto;padding:clamp(1.7rem,5vh,4rem) 0 clamp(1.8rem,5vh,4rem);gap:clamp(2rem,5vh,4.5rem)}
+header{width:min(86%,105vh,67rem);text-align:center}
+h1 a{display:block;color:inherit;text-decoration:none}
+h1 svg{width:100%;transform:rotate(-.33deg)}
+.subtitle{font-size:clamp(1.125rem,1.58vw,1.6rem);margin-top:clamp(12px,1.8vh,22px)}
+main{margin:auto 0;width:100%}
+footer{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:clamp(1rem,1.5vw,1.4rem)}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.places,.mail{display:flex;align-items:center;gap:.55em}
+.places svg{width:1.04em}
+
+.map{position:relative;width:min(100%,120vh,75rem);aspect-ratio:1000/480;margin:auto;container-type:inline-size}
+.map button,.map a{position:absolute;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.branches{width:100%;height:100%;position:absolute;pointer-events:none}
+.sprig{fill:none;stroke:currentColor;stroke-width:5.5;stroke-linejoin:round;stroke-linecap:square}
+.twig{stroke-width:4.7}
+.bloom{left:39%;top:27.08%;width:22%;aspect-ratio:1}
+.bloom svg{width:100%;transition:transform .65s cubic-bezier(.27,.79,.27,1)}
+.bloom:hover svg{transform:rotate(8deg) scale(1.04)}
+.core{fill:var(--paper)}
+.flower{transform-origin:50% 50%}
+
+.node{width:26%;height:33.33%;flex-direction:column;justify-content:flex-start!important;gap:2.15cqw;line-height:1.05;font-size:max(1.1rem,3.55cqw)}
+.node svg{width:8.6cqw;height:8.6cqw;transition:transform .32s ease;transform-origin:50% 100%}
+.node span{transition:background .16s,color .16s;padding:.035em .2em .085em}
+.node:is(:hover,:focus-visible) span{color:var(--paper);background:var(--ink)}
+.node:is(:hover,:focus-visible) svg{transform:scale(1.1) rotate(-5deg)}
+.about,.publications{left:1%}
+.research,.contact{right:1%}
+.about,.research{top:0}
+.publications,.contact{top:66.25%}
+.map.opening .stem,.map.opening .twig{animation:draw .58s cubic-bezier(.3,0,.2,1) backwards}
+.map.opening .twig{animation-delay:.15s}
+.map.opening .ornament,.map.opening .node{animation:appear .43s .36s backwards}
+.map.opening .flower{animation:bloom .8s cubic-bezier(.22,.74,.19,1) backwards}
+.map.folded .branches,.map.folded .node{display:none}
+.map.folded .bloom svg{transform:rotate(-45deg) scale(.8)}
+.open-label{position:absolute;font-size:clamp(1rem,2cqw,1.4rem);top:108%;white-space:nowrap;display:none}
+.folded .open-label{display:block}
+@keyframes draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 1}}
+@keyframes appear{from{opacity:0;translate:0 .45rem}}
+@keyframes bloom{from{transform:rotate(-45deg) scale(.68)}}
+.panel{scroll-margin-top:100vh;max-width:39rem;margin:auto;padding:0 0 1.4rem;animation:appear .32s both}
+.panel h2{display:flex;align-items:center;justify-content:center;gap:.45em;font-size:clamp(2.2rem,4vw,3.5rem);margin:0 0 .75em;outline:none}
+.panel h2 svg{width:1.4em;height:1.4em;animation:bloom .48s both;transform-origin:50% 50%}
+.panel p{font-size:clamp(1.125rem,1.6vw,1.35rem);line-height:1.44;letter-spacing:-.018em;margin:0 0 .85em;filter:url(#text)}
+.panel a:hover,.back:hover span{text-decoration-thickness:.15em}
+.back{display:flex;width:fit-content;align-items:center;gap:.55em;margin:2.2rem auto 0;font-size:1.15rem;text-decoration:none}
+.back svg{width:2.1rem;transition:transform .42s ease}
+.back:hover svg{transform:rotate(45deg)}
+.back:hover span{text-decoration:underline}
+details{border-top:3px solid;padding:1rem 0}
+details:last-of-type{border-bottom:3px solid}
+summary{display:flex;align-items:center;justify-content:space-between;gap:1em;font-size:clamp(1.2rem,1.85vw,1.55rem);line-height:1.15;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary:before{content:attr(data-n);font:italic .89rem Georgia,serif;width:36px;flex:none;color:#716f67}
-summary:hover,summary:hover:before,details[open] summary,a:hover{color:var(--red)}
-details p,.links{margin:7px 0 14px 36px}details p{font-size:1.06rem;color:#484740;max-width:44ch}
+summary::after{content:'+';font-size:1.4em}
+details[open] summary::after{content:'−'}
+.panel details p{font-size:1.12rem;margin:.75rem 0}
+.links{font-size:1.06rem}
+.contact-list,.papers{display:grid;gap:1em;justify-items:center;text-align:center;overflow-wrap:anywhere;font-size:clamp(1.18rem,2.1vw,1.56rem)}
+.papers p{margin:0;font-size:1.125rem}
+@media(max-width:720px) and (orientation:portrait), (max-width:560px){
+ .wide,.desktop{display:none!important}
+ .narrow,.mobile{display:block!important}
+ .page{width:91%;gap:2.2rem;padding:1.8rem 0}
+ header{width:min(95%,26rem)}
+ .first{width:62%;margin:0 auto .05rem}
+ .subtitle{font-size:1.06rem}
+ .map{width:min(100%,27rem);aspect-ratio:360/454}
+ .bloom{left:33.33%;top:36.79%;width:33.34%}
+ .node{width:46%;height:25%;font-size:max(1.14rem,6.1cqw);gap:4.5cqw}
+ .node svg{width:16cqw;height:16cqw}
+ .about,.publications{left:-1%}
+ .research,.contact{right:-1%}
+ .publications,.contact{top:77.09%}
+ footer{flex-direction:column;gap:.7em;font-size:1.06rem}
 
-
-
-footer{gap:25px;border-top:1px solid #d5d3ca;padding-top:20px;flex-wrap:wrap}
-a{color:inherit;text-underline-offset:4px;text-decoration-color:#b6b3a9}footer a{text-decoration:none}footer span{margin-left:auto;font:italic 1rem Georgia;color:#68655e}
-:focus-visible{outline:1px solid var(--red);outline-offset:4px}
-@media(max-width:800px){body{width:min(88%,610px);padding-top:38px;font-size:1.12rem}main{display:block;margin:24px 0 32px}header{gap:10px}img{width:29px}h1{font-size:clamp(1.31rem,5.9vw,2rem)}footer{gap:18px}footer span{width:100%}section{margin-top:26px}summary{padding:7px 0}summary:before{width:28px}details p,.links{margin-left:28px}}
+ .panel{width:94%}
+ .print{filter:url(#press)}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
-<header><img src="panot.svg" width="37" height="36" alt=""><h1>Pablo-Miki Martí Castellote</h1></header>
-<main><article>
+<noscript><style>
+.panel[hidden]{scroll-margin-top:0;display:block!important;margin-top:3rem}
+.bloom{pointer-events:none}
+</style></noscript>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <filter id="ink" x="-10%" y="-15%" width="120%" height="130%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".41" numOctaves="3" seed="23" result="fibers"/>
+  <feDisplacementMap in="SourceGraphic" in2="fibers" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <filter id="press" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" seed="14" result="speckle"/>
+  <feDisplacementMap in="SourceGraphic" in2="speckle" scale="1.85" xChannelSelector="R" yChannelSelector="G"/>
+  <feGaussianBlur stdDeviation=".27"/>
+  <feComponentTransfer><feFuncA type="linear" slope="1.45" intercept="-.06"/></feComponentTransfer>
+ </filter>
+ <filter id="text" x="-4%" y="-5%" width="108%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="2" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale=".65" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+  <path fill="currentColor" d="M1 1h2v2H1zM8 3h1v2H8zM5 8h2v1H5zM10 10h2v2h-2z"/>
+ </pattern>
+ <g id="panot" fill="currentColor">
+  <circle cx="60" cy="60" r="57"/><circle cx="160" cy="60" r="57"/>
+  <circle cx="60" cy="160" r="57"/><circle cx="160" cy="160" r="57"/>
+  <g class="core"><circle cx="60" cy="60" r="31"/><circle cx="160" cy="60" r="31"/>
+   <circle cx="60" cy="160" r="31"/><circle cx="160" cy="160" r="31"/></g>
+  <circle cx="110" cy="110" r="60"/><circle class="core" cx="110" cy="110" r="35"/>
+  <circle cx="110" cy="110" r="34" fill="url(#dots)"/>
+ </g>
+ <g id="star" fill="none" stroke="currentColor" stroke-width="6">
+  <path d="M43 0V86M0 43H86M12 12L74 74M12 74L74 12"/>
+  <circle cx="43" cy="43" r="14" fill="var(--paper)"/>
+ </g>
+ <g id="plant" stroke="currentColor" fill="none" stroke-width="5.6" stroke-linejoin="round">
+  <path d="M43 86V37M2 26H10L43 56L76 26H84M2 46H10L43 76L76 46H84"/>
+  <path stroke-width="4" d="M37 1H49V13H61V25H49V37H37V25H25V13H37Z"/>
+  <path fill="currentColor" stroke="none" d="M37 13H49V25H37Z"/>
+ </g>
+ <g id="book" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round">
+  <path d="M43 86V28L9 10V63L43 82L77 63V10L43 28M23 6L43 17L63 6"/>
+  <path d="M43 78V56L22 44V67Z" fill="currentColor" stroke="none"/>
+ </g>
+ <g id="letter" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round" fill="none">
+  <path d="M43 86V70M2 70V20H84V70ZM3 21L43 51L83 21M3 69L32 44M83 69L54 44"/>
+ </g>
+</defs>
+</svg>
+<div class="page">
+<header>
+<h1><a href="#index"><span class="visually-hidden">Pablo-Miki Martí Castellote</span><span class="print" style="display:block"><svg class="wide" viewBox="0 -29 1403 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.55" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 0)" d="M0 79V1H23C53 0 52 39 24 39H0"/><path transform="translate(57 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(118 0)" d="M0 1H24C50 1 50 38 24 38H0M24 38C53 38 52 79 25 79H0V1"/><path transform="translate(177 0)" d="M0 1V79H37"/><path transform="translate(224 0)" d="M29 0C67 0 68 80 29 80C-10 80 -9 0 29 0Z"/><path transform="translate(295 0)" d="M1 43H27"/><path transform="translate(336 0)" d="M0 79L.5 1L30 54L59 1V79"/><path transform="translate(413 0)" d="M0 1V79"/><path transform="translate(432 0)" d="M0 1V79M44 1L1 42L45 79"/><path transform="translate(493 0)" d="M0 1V79"/><path transform="translate(546 0)" d="M0 79L.5 1L30 54L59 1V79"/><path transform="translate(618 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(679 0)" d="M0 79V1H23C52 0 51 39 23 39H0M15 39L45 79"/><path transform="translate(736 0)" d="M0 1H46M23 1V79"/><path transform="translate(793 0)" d="M0 1V79M-2 -10L9 -23"/><path transform="translate(846 0)" d="M51 18C47 6 39 0 27 0C-10 0 -9 80 27 80Q46 80 52 60"/><path transform="translate(909 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(969 0)" d="M44 17C41 -6 3 -6 2 17C0 43 46 32 45 60C44 86 3 87 0 61"/><path transform="translate(1025 0)" d="M0 1H46M23 1V79"/><path transform="translate(1083 0)" d="M38 1H0V79H38M0 39H32"/><path transform="translate(1134 0)" d="M0 1V79H37"/><path transform="translate(1184 0)" d="M0 1V79H37"/><path transform="translate(1231 0)" d="M29 0C67 0 68 80 29 80C-10 80 -9 0 29 0Z"/><path transform="translate(1302 0)" d="M0 1H46M23 1V79"/><path transform="translate(1360 0)" d="M38 1H0V79H38M0 39H32"/></svg><svg class="narrow first" viewBox="0 -29 499 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.55" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 0)" d="M0 79V1H23C53 0 52 39 24 39H0"/><path transform="translate(57 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(118 0)" d="M0 1H24C50 1 50 38 24 38H0M24 38C53 38 52 79 25 79H0V1"/><path transform="translate(177 0)" d="M0 1V79H37"/><path transform="translate(224 0)" d="M29 0C67 0 68 80 29 80C-10 80 -9 0 29 0Z"/><path transform="translate(295 0)" d="M1 43H27"/><path transform="translate(336 0)" d="M0 79L.5 1L30 54L59 1V79"/><path transform="translate(413 0)" d="M0 1V79"/><path transform="translate(432 0)" d="M0 1V79M44 1L1 42L45 79"/><path transform="translate(493 0)" d="M0 1V79"/></svg><svg class="narrow" viewBox="0 -29 862 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.55" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 0)" d="M0 79L.5 1L30 54L59 1V79"/><path transform="translate(77 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(138 0)" d="M0 79V1H23C52 0 51 39 23 39H0M15 39L45 79"/><path transform="translate(195 0)" d="M0 1H46M23 1V79"/><path transform="translate(252 0)" d="M0 1V79M-2 -10L9 -23"/><path transform="translate(305 0)" d="M51 18C47 6 39 0 27 0C-10 0 -9 80 27 80Q46 80 52 60"/><path transform="translate(368 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(428 0)" d="M44 17C41 -6 3 -6 2 17C0 43 46 32 45 60C44 86 3 87 0 61"/><path transform="translate(484 0)" d="M0 1H46M23 1V79"/><path transform="translate(542 0)" d="M38 1H0V79H38M0 39H32"/><path transform="translate(593 0)" d="M0 1V79H37"/><path transform="translate(643 0)" d="M0 1V79H37"/><path transform="translate(690 0)" d="M29 0C67 0 68 80 29 80C-10 80 -9 0 29 0Z"/><path transform="translate(761 0)" d="M0 1H46M23 1V79"/><path transform="translate(819 0)" d="M38 1H0V79H38M0 39H32"/></svg></span></a></h1>
+<p class="subtitle type">Biomedical engineer &amp; researcher</p>
+</header>
+<main>
+<nav class="map opening" aria-label="Index">
+<svg class="branches print desktop" viewBox="0 0 1000 480" aria-hidden="true">
+ <g class="sprig">
+  <path class="stem" pathLength="1" d="M450 190L340 86H40"/>
+  <path class="stem" pathLength="1" d="M550 190L660 86H960"/>
+  <path class="stem" pathLength="1" d="M450 290L340 404H40"/>
+  <path class="stem" pathLength="1" d="M550 290L660 404H960"/>
+  <path class="twig" pathLength="1" d="M418 160L357 160L309 208H274V225"/>
+  <path class="twig" pathLength="1" d="M582 160H643L691 208H726V220"/>
+  <path class="twig" pathLength="1" d="M418 323H356L309 276H274V258"/>
+  <path class="twig" pathLength="1" d="M582 323H644L691 276H726V258"/>
+  <g class="ornament">
+    <path d="M274 220L260 241L274 261L288 241Z" fill="var(--paper)"/>
+    <circle cx="726" cy="231" r="10"/><circle cx="726" cy="252" r="10"/>
+  </g>
+ </g>
+</svg>
+<svg class="branches print mobile" viewBox="0 0 360 454" aria-hidden="true">
+ <g class="sprig" style="stroke-width:3.6">
+  <path class="stem" pathLength="1" d="M175 200L138 57.6H12"/>
+  <path class="stem" pathLength="1" d="M185 200L222 57.6H348"/>
+  <path class="stem" pathLength="1" d="M175 254L132 407.6H12"/>
+  <path class="stem" pathLength="1" d="M185 254L228 407.6H348"/>
+
+  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M132 202H108L73 167H43V185"/>
+  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M228 202H252L287 167H317V181"/>
+  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M132 253H108L73 288H43V271"/>
+  <path class="twig" style="stroke-width:3.3" pathLength="1" d="M228 253H252L287 288H317V271"/>
+  <g class="ornament">
+    <path d="M43 185L32 201L43 217L54 201Z"/>
+    <circle cx="317" cy="189" r="8"/><circle cx="317" cy="205" r="8"/>
+    <path d="M43 271L43 242M29 256H57M33 246L53 266M33 266L53 246"/>
+    <path d="M317 271Q298 266 317 239Q336 266 317 271Z" fill="currentColor"/>
+  </g>
+ </g>
+</svg>
+<button type="button" class="bloom print" disabled aria-expanded="true" aria-label="Fold index">
+ <svg viewBox="0 0 220 220" aria-hidden="true"><use class="flower" href="#panot"/></svg>
+ <span class="open-label type">Open index</span>
+</button>
+<a class="node about" href="#about"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#star"/></svg><span class="type">About</span></a>
+<a class="node research" href="#research"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#plant"/></svg><span class="type">Research</span></a>
+<a class="node publications" href="#publications"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#book"/></svg><span class="type">Publications</span></a>
+<a class="node contact" href="#contact"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#letter"/></svg><span class="type">Contact</span></a>
+</nav>
+<section hidden class="panel" id="about"><h2 tabindex="-1" class="type"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#star"/></svg>About</h2>
 <p>I build and evaluate language models that read medical records for cardiovascular trials. I’m particularly interested in cases where two physicians read the same evidence and disagree.</p>
 <p>I’m a biomedical engineer from Barcelona and a postdoctoral researcher at Brigham and Women’s Hospital and Harvard Medical School in Boston.</p>
-<section><h2>Selected research</h2>
-<details open><summary data-n="01">When does AI help a physician decide?</summary>
+</section>
+<section hidden class="panel" id="research"><h2 tabindex="-1" class="type"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#plant"/></svg>Research</h2>
+<details open><summary class="type">When does AI help a physician decide?</summary>
 <p>I’m building a study to compare how physicians review the same cases with and without AI assistance. One question I want to answer is whether showing the evidence behind a recommendation helps reviewers catch a model’s mistakes.</p>
 <div class="links">Ongoing work</div></details>
-<details><summary data-n="02">Which cases should a model leave to experts?</summary>
+<details><summary class="type">Which cases should a model leave to experts?</summary>
 <p>In Auto-MACE, one model decides whether a reported event meets the trial definition. A second estimates confidence. We tested the system in PARADISE-MI. For suspected strokes, it agreed with the physician committee in 88% of cases it classified with high confidence.</p>
 <div class="links"><a href="https://pubmed.ncbi.nlm.nih.gov/41493293/">Read the Auto-MACE paper</a></div></details>
-<details><summary data-n="03">Would a trial reach the same conclusion with AI?</summary>
+<details><summary class="type">Would a trial reach the same conclusion with AI?</summary>
 <p>In DELIVER, our model and the physician committee agreed on 83% of suspected heart failure hospitalizations. We then repeated the treatment analysis using the model’s decisions. The hazard ratio for hospitalization was 0.76 with our model and 0.77 with the committee.</p>
 <div class="links"><a href="https://pubmed.ncbi.nlm.nih.gov/39549261/">Read the HF-NLP paper</a></div></details></section>
-</article>
-
+<section hidden class="panel" id="publications"><h2 tabindex="-1" class="type"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#book"/></svg>Publications</h2><div class="papers"><div><p>Myocardial infarction, stroke and cardiovascular death</p><a href="https://pubmed.ncbi.nlm.nih.gov/41493293/">Read the Auto-MACE paper</a></div><div><p>Heart failure hospitalizations</p><a href="https://pubmed.ncbi.nlm.nih.gov/39549261/">Read the HF-NLP paper</a></div><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Marti+Castellote+P%5BAuthor%5D">All publications on PubMed</a></div></section>
+<section hidden class="panel" id="contact"><h2 tabindex="-1" class="type"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#letter"/></svg>Contact</h2><div class="contact-list"><a href="mailto:pmarticastellote@gmail.com">pmarticastellote@gmail.com</a><a href="https://github.com/PabloMikiMarti">GitHub</a><a href="https://www.linkedin.com/in/pablo-miki-mart%C3%AD-castellote-b68484162">LinkedIn</a></div></section>
+<a class="back type" href="#index" hidden><svg viewBox="0 0 220 220" aria-hidden="true"><use href="#panot"/></svg><span>Index</span></a>
 </main>
-<footer><a href="mailto:pmarticastellote@gmail.com">Email</a><a href="https://github.com/PabloMikiMarti">GitHub</a><a href="https://www.linkedin.com/in/pablo-miki-mart%C3%AD-castellote-b68484162">LinkedIn</a><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Marti+Castellote+P%5BAuthor%5D">Publications</a><span>Barcelona &nbsp; / &nbsp; Boston</span></footer>
+<footer>
+ <div class="places type">Barcelona <svg viewBox="0 0 86 86" aria-hidden="true"><path d="M43 0V86M0 43H86M12 12L74 74M12 74L74 12" fill="none" stroke="currentColor" stroke-width="10"/></svg> Boston</div>
+ <a class="mail type" href="mailto:pmarticastellote@gmail.com">pmarticastellote@gmail.com</a>
+</footer>
+</div>
+<script>
+// Lay down a sparse, deterministic pattern of flecks on the paper.
+function paper(){
+ const sheet=document.createElement('canvas'), ctx=sheet.getContext('2d');
+ if(!ctx)return;
+ sheet.width=sheet.height=840;
+ let seed=127;
+ const random=()=>((seed=Math.imul(seed,16807)>>>0)/4294967296);
+ for(let i=0;i<19000;i++){
+   const x=random()*840,y=random()*840,heavy=i<86;
+   ctx.fillStyle='rgba(20,18,16,'+(heavy?.14+random()*.58:random()*.075)+')';
+   ctx.fillRect(x,y,heavy?.6+random()*1.7:1,heavy?.7+random()*1.3:1);
+   if(i<14)ctx.fillRect(x+1,y+1,random()*2,1.3);
+ }
+ document.body.style.setProperty('--grain','url('+sheet.toDataURL()+')');
+}
+if(document.createElement('canvas').getContext)paper();
+const map=document.querySelector('.map'), bloom=map.querySelector('.bloom');
+const panels=[...document.querySelectorAll('.panel')], back=document.querySelector('.back');
+const title=document.title;
+function fold(closed){
+ map.classList.toggle('folded',closed);
+ map.classList.toggle('opening',!closed);
+ bloom.setAttribute('aria-expanded',String(!closed));
+ bloom.setAttribute('aria-label',closed?'Open index':'Fold index');
+}
+bloom.disabled=false;
+bloom.addEventListener('click',()=>fold(!map.classList.contains('folded')));
+function route(initial=false){
+ const active=panels.find(p=>'#'+p.id===location.hash);
+ const previous=panels.find(p=>!p.hidden);
+ map.hidden=!!active;
+ back.hidden=!active;
+ for(const p of panels)p.hidden=p!==active;
+ document.title=active?active.querySelector('h2').textContent+' · '+title:title;
+ if(!active)fold(false);
+ if(!initial){
+   const focus=active?.querySelector('h2')||map.querySelector('[href="#'+previous?.id+'"]')||bloom;
+   focus.focus({preventScroll:true});
+ }
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>route());
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+   if(map.hidden)location.hash='index';
+   else fold(false);
+ }
+});
+document.querySelector('h1 a').addEventListener('click',()=>fold(false));
+route(true);
+window.addEventListener('load',()=>{if(location.hash)window.scrollTo(0,0)});
+</script>
+</body>
 </html>
