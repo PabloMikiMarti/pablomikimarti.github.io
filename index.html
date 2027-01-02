@@ -8,8 +8,9 @@
 <link rel="icon" type="image/svg+xml" href="panot.svg">
 <script>if(!location.hash||location.hash==='#panot')document.documentElement.classList.add('landing');</script>
 <style>
+@font-face{font-family:Jost;src:url(fonts/Jost.woff2) format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-:root{--ink:#10100f;--paper:#fcfcf8;color:var(--ink);background:var(--paper);font:100% Arial,Helvetica,sans-serif}
+:root{--ink:#10100f;--paper:#fcfcf8;color:var(--ink);background:var(--paper);font:100% Jost,Arial,Helvetica,sans-serif}
 body,h1,h2,p{margin:0}
 body{min-width:280px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:var(--grain);z-index:5;mix-blend-mode:multiply}
@@ -17,16 +18,12 @@ a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transp
 a{text-underline-offset:.2em;text-decoration-thickness:.075em}
 button{border:0;background:none;padding:0;font:inherit}
 :focus-visible{outline:2px dashed;outline-offset:6px}
-[hidden],.narrow,.mobile{display:none!important}
+[hidden],.mobile{display:none!important}
 .visually-hidden,.defs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 svg{display:block;overflow:visible}
 .print{filter:url(#ink)}
-.type{font-weight:700;letter-spacing:-.038em;-webkit-text-stroke:.025em;filter:url(#press)}
+.type{font-weight:500;letter-spacing:-.01em;filter:url(#press)}
 .page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;width:min(88%,85rem);margin:auto;padding:clamp(1.7rem,5vh,4rem) 0 clamp(1.8rem,5vh,4rem);gap:clamp(2rem,5vh,4.5rem)}
-header{width:min(86%,105vh,67rem);text-align:center}
-h1 a{display:block;color:inherit;text-decoration:none}
-h1 svg{width:100%;transform:rotate(-.33deg)}
-.subtitle{font-size:clamp(1.125rem,1.58vw,1.6rem);margin-top:clamp(12px,1.8vh,22px)}
 main{margin:auto 0;width:100%}
 footer{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:clamp(1rem,1.5vw,1.4rem)}
 footer a{text-decoration:none}
@@ -50,16 +47,25 @@ footer a:hover{text-decoration:underline}
 .research,.contact{right:1%}
 .about,.research{top:0}
 .publications,.contact{top:64.58%}
-.glyph{transform-origin:50% 50%;transition:transform .28s ease}
+.glyph{transition:color .2s}
+/* Ink runs from the seed down a line, then fills the ring it reaches. */
+.fill{transform:scale(0);transform-origin:center;transition:transform .35s cubic-bezier(.4,0,.6,1)}
+.landing .fill{display:none}
+html:not(.landing) .node.inked .fill{transform:scale(1);transition:transform .5s .26s cubic-bezier(.2,.6,.3,1)}
+html:not(.landing) .node.inked .glyph{color:#fcfcf8;--paper:#10100f;transition:color .2s .38s}
+.veins path{fill:none;stroke:currentColor;stroke-width:13;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .3s .1s,opacity .01s .4s}
+.veins path.inked{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .34s cubic-bezier(.5,0,.8,.6)}
+/* On arrival, ink seeps from the closed panot into the paper. */
+.seep{display:none;position:absolute;left:50%;top:50%;width:230%;height:230%;transform:translate(-50%,-50%);pointer-events:none}
+.landing .seep{display:block}
 @media (hover:hover){
  html:not(.landing) .node:hover span{color:var(--paper);background:var(--ink)}
- html:not(.landing) .node:hover .glyph{transform:rotate(-6deg) scale(1.08)}
  .landing .map:has(.bloom:hover){transform:scale(1.045) rotate(-4deg)}
  .bloom:hover .dash{transform:scaleX(1.18)}
 }
 .node:focus-visible span{color:var(--paper);background:var(--ink)}
 .dash{transform-origin:center;transition:transform .2s}
-.landing header,.landing footer,.landing .branches,.landing .node span,.landing .glyph,.landing .dash{display:none!important}
+.landing footer,.landing .branches,.landing .node span,.landing .glyph,.landing .dash{display:none!important}
 .landing .page{display:grid;place-items:center;min-height:100vh;min-height:100dvh;width:100%;padding:0}
 .landing .map{width:clamp(9rem, min(43vw,29vh),17rem);aspect-ratio:1;transition:transform .35s ease}
 .landing .node{width:51.81818%;pointer-events:none}
@@ -76,7 +82,7 @@ footer a:hover{text-decoration:underline}
 .seed-hole{transform-origin:center}
 .map.opening .stem,.map.opening .twig{animation:draw .66s cubic-bezier(.44,0,.2,1) backwards}
 .map.opening .twig{animation-delay:.1s}
-.map.opening .ornament,.map.opening .node span,.revealing header,.revealing footer{animation:appear .38s .44s backwards}
+.map.opening .ornament,.map.opening .node span,.revealing footer{animation:appear .38s .44s backwards}
 .map.opening .glyph,.map.opening .dash{animation:appear .3s .42s backwards}
 .map.opening .hole{animation:thin .6s ease both}
 .map.opening .seed-hole{animation:thin-center .6s ease both}
@@ -88,7 +94,7 @@ footer a:hover{text-decoration:underline}
 .panel{scroll-margin-top:100vh;max-width:39rem;margin:auto;padding:0 0 1.4rem;animation:appear .32s both}
 .panel h2{display:flex;align-items:center;justify-content:center;gap:.45em;font-size:clamp(2.2rem,4vw,3.5rem);margin:0 0 .75em;outline:none}
 .panel h2 svg{width:1.4em;height:1.4em;animation:bloom .48s both;transform-origin:50% 50%}
-.panel p{font-size:clamp(1.125rem,1.6vw,1.35rem);line-height:1.44;letter-spacing:-.018em;margin:0 0 .85em;filter:url(#text)}
+.panel p{font-size:clamp(1.125rem,1.6vw,1.35rem);line-height:1.44;margin:0 0 .85em;filter:url(#text)}
 .panel a:hover,.back:hover span{text-decoration-thickness:.15em}
 .back{display:flex;width:fit-content;align-items:center;gap:.55em;margin:2.2rem auto 0;font-size:1.15rem;text-decoration:none}
 .back svg{width:2.1rem;transition:transform .42s ease}
@@ -105,12 +111,9 @@ details[open] summary::after{content:'−'}
 .contact-list,.papers{display:grid;gap:1em;justify-items:center;text-align:center;overflow-wrap:anywhere;font-size:clamp(1.18rem,2.1vw,1.56rem)}
 .papers p{margin:0;font-size:1.125rem}
 @media(max-width:720px) and (orientation:portrait), (max-width:560px){
- .wide,.desktop{display:none!important}
- .narrow,.mobile{display:block!important}
+ .desktop{display:none!important}
+ .mobile{display:block!important}
  .page{width:91%;gap:2.2rem;padding:1.8rem 0}
- header{width:min(95%,26rem)}
- .first{width:62%;margin:0 auto .05rem}
- .subtitle{font-size:1.06rem}
  .map{width:min(100%,27rem);aspect-ratio:360/454}
  .bloom{left:41.67%;top:43.392%;width:16.66%}
  .node{width:46%;font-size:max(1.14rem,6.1cqw);gap:3.4cqw}
@@ -119,6 +122,9 @@ details[open] summary::after{content:'−'}
  .research,.contact{right:-1%}
  .publications,.contact{top:74.89%}
  footer{flex-direction:column;gap:.7em;font-size:1.06rem}
+ .places{flex-wrap:wrap;justify-content:center;row-gap:.3em}
+ .name{flex-basis:100%;text-align:center}
+ .veins path{stroke-width:8}
 
  .panel{width:94%}
  .print{filter:url(#press)}
@@ -177,12 +183,10 @@ details[open] summary::after{content:'−'}
 </defs>
 </svg>
 <div class="page">
-<header>
-<h1><a href="#index"><span class="visually-hidden">Pablo-Miki Martí Castellote</span><span class="print" style="display:block"><svg class="wide" viewBox="0 -29 1403 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.55" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 0)" d="M0 79V1H23C53 0 52 39 24 39H0"/><path transform="translate(57 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(118 0)" d="M0 1H24C50 1 50 38 24 38H0M24 38C53 38 52 79 25 79H0V1"/><path transform="translate(177 0)" d="M0 1V79H37"/><path transform="translate(224 0)" d="M29 0C67 0 68 80 29 80C-10 80 -9 0 29 0Z"/><path transform="translate(295 0)" d="M1 43H27"/><path transform="translate(336 0)" d="M0 79L.5 1L30 54L59 1V79"/><path transform="translate(413 0)" d="M0 1V79"/><path transform="translate(432 0)" d="M0 1V79M44 1L1 42L45 79"/><path transform="translate(493 0)" d="M0 1V79"/><path transform="translate(546 0)" d="M0 79L.5 1L30 54L59 1V79"/><path transform="translate(618 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(679 0)" d="M0 79V1H23C52 0 51 39 23 39H0M15 39L45 79"/><path transform="translate(736 0)" d="M0 1H46M23 1V79"/><path transform="translate(793 0)" d="M0 1V79M-2 -10L9 -23"/><path transform="translate(846 0)" d="M51 18C47 6 39 0 27 0C-10 0 -9 80 27 80Q46 80 52 60"/><path transform="translate(909 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(969 0)" d="M44 17C41 -6 3 -6 2 17C0 43 46 32 45 60C44 86 3 87 0 61"/><path transform="translate(1025 0)" d="M0 1H46M23 1V79"/><path transform="translate(1083 0)" d="M38 1H0V79H38M0 39H32"/><path transform="translate(1134 0)" d="M0 1V79H37"/><path transform="translate(1184 0)" d="M0 1V79H37"/><path transform="translate(1231 0)" d="M29 0C67 0 68 80 29 80C-10 80 -9 0 29 0Z"/><path transform="translate(1302 0)" d="M0 1H46M23 1V79"/><path transform="translate(1360 0)" d="M38 1H0V79H38M0 39H32"/></svg><svg class="narrow first" viewBox="0 -29 499 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.55" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 0)" d="M0 79V1H23C53 0 52 39 24 39H0"/><path transform="translate(57 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(118 0)" d="M0 1H24C50 1 50 38 24 38H0M24 38C53 38 52 79 25 79H0V1"/><path transform="translate(177 0)" d="M0 1V79H37"/><path transform="translate(224 0)" d="M29 0C67 0 68 80 29 80C-10 80 -9 0 29 0Z"/><path transform="translate(295 0)" d="M1 43H27"/><path transform="translate(336 0)" d="M0 79L.5 1L30 54L59 1V79"/><path transform="translate(413 0)" d="M0 1V79"/><path transform="translate(432 0)" d="M0 1V79M44 1L1 42L45 79"/><path transform="translate(493 0)" d="M0 1V79"/></svg><svg class="narrow" viewBox="0 -29 862 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.55" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 0)" d="M0 79L.5 1L30 54L59 1V79"/><path transform="translate(77 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(138 0)" d="M0 79V1H23C52 0 51 39 23 39H0M15 39L45 79"/><path transform="translate(195 0)" d="M0 1H46M23 1V79"/><path transform="translate(252 0)" d="M0 1V79M-2 -10L9 -23"/><path transform="translate(305 0)" d="M51 18C47 6 39 0 27 0C-10 0 -9 80 27 80Q46 80 52 60"/><path transform="translate(368 0)" d="M0 79L23.4 1Q24 -1 25 1L48 79"/><path transform="translate(428 0)" d="M44 17C41 -6 3 -6 2 17C0 43 46 32 45 60C44 86 3 87 0 61"/><path transform="translate(484 0)" d="M0 1H46M23 1V79"/><path transform="translate(542 0)" d="M38 1H0V79H38M0 39H32"/><path transform="translate(593 0)" d="M0 1V79H37"/><path transform="translate(643 0)" d="M0 1V79H37"/><path transform="translate(690 0)" d="M29 0C67 0 68 80 29 80C-10 80 -9 0 29 0Z"/><path transform="translate(761 0)" d="M0 1H46M23 1V79"/><path transform="translate(819 0)" d="M38 1H0V79H38M0 39H32"/></svg></span></a></h1>
-<p class="subtitle type">Biomedical engineer &amp; researcher</p>
-</header>
+<h1 class="visually-hidden">Pablo-Miki Martí Castellote</h1>
 <main>
 <nav class="map" aria-label="Index">
+<canvas class="seep" aria-hidden="true"></canvas>
 <svg class="branches print desktop" viewBox="0 0 1000 480" aria-hidden="true">
  <g class="sprig">
   <path class="stem" pathLength="1" d="M500 240L340 57H40"/>
@@ -197,6 +201,12 @@ details[open] summary::after{content:'−'}
     <path d="M274 220L260 241L274 261L288 241Z" fill="var(--paper)"/>
     <circle cx="726" cy="231" r="10"/><circle cx="726" cy="252" r="10"/>
   </g>
+ </g>
+ <g class="veins">
+  <path pathLength="1" d="M500 240L340 57H140"/>
+  <path pathLength="1" d="M500 240L660 57H860"/>
+  <path pathLength="1" d="M500 240L340 367H140"/>
+  <path pathLength="1" d="M500 240L660 367H860"/>
  </g>
 </svg>
 <svg class="branches print mobile" viewBox="0 0 360 454" aria-hidden="true">
@@ -217,6 +227,12 @@ details[open] summary::after{content:'−'}
     <path d="M317 271Q298 266 317 239Q336 266 317 271Z" fill="currentColor"/>
   </g>
  </g>
+ <g class="veins">
+  <path pathLength="1" d="M180 227L144 39.6H70"/>
+  <path pathLength="1" d="M180 227L216 39.6H290"/>
+  <path pathLength="1" d="M180 227L135 379.6H70"/>
+  <path pathLength="1" d="M180 227L225 379.6H290"/>
+ </g>
 </svg>
 <button type="button" class="bloom" disabled aria-expanded="false" aria-label="Open index">
  <svg class="print" viewBox="0 0 120 120" aria-hidden="true">
@@ -228,10 +244,10 @@ details[open] summary::after{content:'−'}
   <path class="dash" fill="currentColor" d="M27 52H93V68H27Z"/>
  </svg>
 </button>
-<a class="node about" href="#about"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><g class="glyph"><use href="#star" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">About</span></a>
-<a class="node research" href="#research"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><g class="glyph"><use href="#plant" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">Research</span></a>
-<a class="node publications" href="#publications"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><g class="glyph"><use href="#book" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">Publications</span></a>
-<a class="node contact" href="#contact"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><g class="glyph"><use href="#letter" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">Contact</span></a>
+<a class="node about" href="#about"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><circle class="fill" cx="57" cy="57" r="53" fill="currentColor"/><g class="glyph"><use href="#star" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">About</span></a>
+<a class="node research" href="#research"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><circle class="fill" cx="57" cy="57" r="53" fill="currentColor"/><g class="glyph"><use href="#plant" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">Research</span></a>
+<a class="node publications" href="#publications"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><circle class="fill" cx="57" cy="57" r="53" fill="currentColor"/><g class="glyph"><use href="#book" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">Publications</span></a>
+<a class="node contact" href="#contact"><svg class="ring print" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="57" fill="currentColor"/><circle class="hole core" cx="57" cy="57" r="52"/><circle class="fill" cx="57" cy="57" r="53" fill="currentColor"/><g class="glyph"><use href="#letter" transform="translate(22 22) scale(.814)"/></g></svg><span class="type">Contact</span></a>
 </nav>
 <section hidden class="panel" id="about"><h2 tabindex="-1" class="type"><svg class="print" viewBox="0 0 86 86" aria-hidden="true"><use href="#star"/></svg>About</h2>
 <p>I build and evaluate language models that read medical records for cardiovascular trials. I’m particularly interested in cases where two physicians read the same evidence and disagree.</p>
@@ -252,7 +268,7 @@ details[open] summary::after{content:'−'}
 <a class="back type" href="#index" hidden><svg viewBox="0 0 220 220" aria-hidden="true"><use href="#panot"/></svg><span>Index</span></a>
 </main>
 <footer>
- <div class="places type">Barcelona <svg viewBox="0 0 86 86" aria-hidden="true"><path d="M43 0V86M0 43H86M12 12L74 74M12 74L74 12" fill="none" stroke="currentColor" stroke-width="10"/></svg> Boston</div>
+ <div class="places type"><a class="name" href="#index">Pablo-Miki Martí Castellote,</a> Barcelona <svg viewBox="0 0 86 86" aria-hidden="true"><path d="M43 0V86M0 43H86M12 12L74 74M12 74L74 12" fill="none" stroke="currentColor" stroke-width="10"/></svg> Boston</div>
  <a class="mail type" href="mailto:pmarticastellote@gmail.com">pmarticastellote@gmail.com</a>
 </footer>
 </div>
@@ -330,14 +346,129 @@ function route(initial=false){
  window.scrollTo(0,0);
  if(moving)movePetals(before,closed);
 }
+
+/* ---- ink ---- */
+const random=seed=>()=>(seed=Math.imul(seed,16807)>>>0)/4294967296;
+// Smooth noise: random values on a coarse grid, interpolated per pixel.
+function noise(w,h,step,seed){
+ const r=random(seed), gw=Math.ceil(w/step)+2, gh=Math.ceil(h/step)+2;
+ const grid=Float32Array.from({length:gw*gh},r), out=new Float32Array(w*h);
+ for(let y=0;y<h;y++){
+   const v=y/step, j=v|0, b=v-j;
+   for(let x=0;x<w;x++){
+     const u=x/step, i=u|0, a=u-i, k=j*gw+i;
+     out[y*w+x]=(grid[k]*(1-a)+grid[k+1]*a)*(1-b)+(grid[k+gw]*(1-a)+grid[k+gw+1]*a)*b;
+   }
+ }
+ return out;
+}
+// For each pixel, how long ink starting on the wet pixels takes to reach it
+// through uneven paper (shortest paths, visited in buckets of arrival time).
+function soak(size,wet){
+ const a=noise(size,size,11,77), b=noise(size,size,4,84), c=noise(size,size,1.6,90);
+ const time=new Float32Array(size*size).fill(1e9), buckets=[];
+ const reach=(i,t)=>{time[i]=t;const q=t*3|0;(buckets[q]||(buckets[q]=[])).push(i)};
+ for(let i=0;i<time.length;i++)if(wet(i%size,i/size|0))reach(i,0);
+ for(let q=0;q<buckets.length;q++){
+   const bucket=buckets[q];
+   if(!bucket)continue;
+   for(let n=0;n<bucket.length;n++){
+     const i=bucket[n], t=time[i], x=i%size, y=i/size|0;
+     if((t*3|0)<q)continue;
+     for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){
+       const X=x+dx, Y=y+dy, j=Y*size+X;
+       if(X<0||Y<0||X>=size||Y>=size)continue;
+       const s=t+(dx&&dy?1.414:1)*(.25+2.2*a[j]*a[j]+1.5*b[j]*b[j]+.9*c[j]);
+       if(s<time[j]-1e-4)reach(j,s);
+     }
+   }
+   buckets[q]=null;
+ }
+ return time;
+}
+// Enlarge the soak map and roughen it so the ink edge stays crisp.
+function enlarge(time,size,k){
+ const big=size*k, out=new Float32Array(big*big), tooth=noise(big,big,1.7,5);
+ for(let y=0;y<big;y++){
+   const v=Math.min(size-1.001,y/k), j=v|0, b=v-j;
+   for(let x=0;x<big;x++){
+     const u=Math.min(size-1.001,x/k), i=u|0, a=u-i, p=j*size+i, o=y*big+x;
+     const t=(time[p]*(1-a)+time[p+1]*a)*(1-b)+(time[p+size]*(1-a)+time[p+size+1]*a)*b;
+     out[o]=t<.3?t-2:t+(tooth[o]-.5)*1.7;
+   }
+ }
+ return out;
+}
+const seep=map.querySelector('.seep'), wash=seep.getContext('2d');
+const hovers=matchMedia('(hover:hover)').matches;
+let arrival=null, reachMax=1, level=0, last=0, seeping=false, over=false;
+function prepareInk(){
+ if(arrival||!wash)return;
+ const size=250, k=3, scale=220*2.3/size;
+ const time=soak(size,(x,y)=>{
+   const a=(x-size/2)*scale+110, b=(y-size/2)*scale+110;
+   return Math.hypot(a-110,b-110)<58||[60,160].some(p=>[60,160].some(q=>Math.hypot(a-p,b-q)<55));
+ });
+ let edge=1e9;
+ for(let i=0;i<size;i++)edge=Math.min(edge,time[i],time[i*size],time[i*size+size-1],time[(size-1)*size+i]);
+ reachMax=edge*.34;
+ seep.width=seep.height=size*k;
+ arrival=enlarge(time,size,k);
+}
+function drawInk(t){
+ const image=wash.createImageData(seep.width,seep.height), data=image.data;
+ for(let i=0;i<arrival.length;i++){
+   const e=t-arrival[i];
+   if(e<=-3)continue;
+   data[i*4]=data[i*4+1]=16;data[i*4+2]=15;
+   data[i*4+3]=255*(e>.6?1:e>0?.07+.93*e/.6:.07*(1+e/3));
+ }
+ wash.putImageData(image,0,0);
+}
+// A cursor draws the ink out. Without one it swells and recedes by itself.
+function seepFrame(now){
+ const landing=root.classList.contains('landing'), steps=Math.min(4,(now-last)/16.7);
+ const want=!landing?0:hovers?+over:.38+.3*Math.sin(now/1900);
+ last=now;
+ level+=(want-level)*(1-Math.pow(1-(want>level?.011:.03),steps));
+ if(!landing||(!want&&level<.004)){
+   level=0;seeping=false;wash.clearRect(0,0,seep.width,seep.height);
+   return;
+ }
+ drawInk(level*reachMax);
+ requestAnimationFrame(seepFrame);
+}
+function startSeep(){
+ if(seeping||reduced.matches||!wash||!root.classList.contains('landing'))return;
+ prepareInk();
+ seeping=true;last=performance.now();
+ requestAnimationFrame(seepFrame);
+}
+bloom.addEventListener('pointerenter',()=>{over=true;startSeep()});
+bloom.addEventListener('pointerleave',()=>{over=false});
+const veins=[...map.querySelectorAll('.veins')].map(g=>[...g.children]);
+links.forEach((link,i)=>{
+ const ink=on=>{for(const el of[link,...veins.map(v=>v[i])])el.classList.toggle('inked',on)};
+ link.addEventListener('pointerenter',()=>ink(true));
+ link.addEventListener('pointerleave',()=>ink(false));
+ link.addEventListener('focus',()=>{if(link.matches(':focus-visible'))ink(true)});
+ link.addEventListener('blur',()=>ink(false));
+});
+window.addEventListener('hashchange',()=>{
+ over=false;
+ for(const el of map.querySelectorAll('.inked'))el.classList.remove('inked');
+});
 bloom.disabled=false;
 bloom.addEventListener('click',()=>{location.hash=root.classList.contains('landing')?'index':'panot'});
-window.addEventListener('hashchange',()=>route());
+window.addEventListener('hashchange',()=>{route();if(!hovers)startSeep()});
 window.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!root.classList.contains('landing'))location.hash=map.hidden?'index':'panot';
 });
 route(true);
-window.addEventListener('load',()=>{if(location.hash)window.scrollTo(0,0)});
+window.addEventListener('load',()=>{
+ if(location.hash)window.scrollTo(0,0);
+ if(!reduced.matches)setTimeout(hovers?prepareInk:startSeep,400);
+});
 </script>
 </body>
 </html>
